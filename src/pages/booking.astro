@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Book an Appointment"
+  description="Agende seu horário na Luna Nails, Pedra Lavrada - PB. Sem cadastro necessário. Escolha o serviço e a profissional em segundos."
+>
+  <Header currentPage="/booking" />
+  <main id="main-content">
+    <div class="page-hero">
+      <div class="container">
+        <p class="page-hero__label">Online Booking</p>
+        <h1 class="page-hero__title">Book Your Appointment</h1>
+        <p class="page-hero__description">
+          No account needed. Instant confirmation by email and SMS.
+        </p>
+      </div>
+    </div>
+
+    <section class="section section--light booking-section">
+      <div class="container">
+        <div class="booking-layout">
+          <!-- Booking widget -->
+          <div class="booking-widget">
+            <!-- Fresha embed placeholder — replace with real Fresha embed code -->
+            <div class="booking-iframe-wrap">
+              <!--
+                Replace the div below with your Fresha embed code:
+                <iframe src="https://www.fresha.com/book-now/[YOUR-SALON-ID]" ...></iframe>
+
+                Or use the Fresha widget script:
+                <script src="https://widget.fresha.com/assets/widget.js" ...></script>
+              -->
+              <div class="booking-placeholder">
+                <div class="booking-placeholder__icon" aria-hidden="true">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <h2 class="booking-placeholder__title">Booking System Coming Soon</h2>
+                <p class="booking-placeholder__body">
+                  Connect your Fresha (or Booksy/Acuity) account to enable online booking here.
+                  In the meantime, please call or message us to book.
+                </p>
+                <div class="booking-placeholder__actions">
+                  <a href="tel:+5583981234567" class="btn btn-primary">
+                    Ligar +55 83 98123-4567
+                  </a>
+                  <a href="mailto:luna.nails@outlook.com" class="btn btn-secondary">
+                    Email Us
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar info -->
+          <aside class="booking-sidebar" data-reveal>
+            <div class="booking-info-card">
+              <h3>Before You Book</h3>
+              <ul class="booking-checklist" role="list">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  No account required
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Instant email &amp; SMS confirmation
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Choose your preferred artist
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Reminders at 24h and 2h before
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Free cancellation with 24h notice
+                </li>
+              </ul>
+            </div>
+
+            <div class="booking-info-card">
+              <h3>Opening Hours</h3>
+              <table class="hours-table">
+                <tbody>
+                  <tr><td>Mon – Sat</td><td>9:00 – 19:00</td></tr>
+                  <tr><td>Sunday</td><td>10:00 – 17:00</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="booking-info-card">
+              <h3>Need Help?</h3>
+              <p>Ligue para <a href="tel:+5583981234567">+55 83 98123-4567</a> ou envie e-mail para <a href="mailto:luna.nails@outlook.com">luna.nails@outlook.com</a></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .booking-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--sp-8);
+    align-items: start;
+  }
+
+  .booking-iframe-wrap {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    min-height: 600px;
+    background: var(--color-surface);
+  }
+
+  /* Remove this placeholder block once real booking embed is connected */
+  .booking-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--sp-12) var(--sp-6);
+    gap: var(--sp-4);
+    min-height: 500px;
+  }
+
+  .booking-placeholder__icon {
+    color: var(--color-accent);
+    opacity: 0.6;
+  }
+
+  .booking-placeholder__title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 400;
+  }
+
+  .booking-placeholder__body {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    max-width: 42ch;
+    line-height: var(--leading-body);
+  }
+
+  .booking-placeholder__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    justify-content: center;
+    margin-top: var(--sp-2);
+  }
+
+  /* Sidebar */
+  .booking-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    position: sticky;
+    top: 100px;
+  }
+
+  .booking-info-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-4);
+  }
+
+  .booking-info-card h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    margin-bottom: var(--sp-3);
+  }
+
+  .booking-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .booking-checklist li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .booking-checklist svg {
+    flex-shrink: 0;
+    color: var(--color-accent);
+  }
+
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .hours-table td {
+    padding: var(--sp-1) 0;
+    color: var(--color-text-muted);
+  }
+
+  .hours-table td:first-child {
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .booking-info-card p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-body);
+  }
+
+  .booking-info-card a {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  @media (max-width: 900px) {
+    .booking-layout {
+      grid-template-columns: 1fr;
+    }
+    .booking-sidebar {
+      position: static;
+    }
+  }
+</style>

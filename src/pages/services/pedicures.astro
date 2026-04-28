@@ -1,0 +1,270 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+
+const services = [
+  {
+    name: 'Classic Pedicure',
+    desc: 'A thorough foot treatment covering soak, exfoliation, cuticle care, foot massage, and your choice of regular polish.',
+    duration: '60 min',
+    price: 'R$ 60',
+    ideal: 'Regular maintenance, healthy feet, seasonal refresh',
+  },
+  {
+    name: 'Gel Pedicure',
+    desc: 'Everything in the Classic Pedicure, finished with long-lasting gel polish. Chip-free colour that stays perfect for 3–4 weeks.',
+    duration: '75 min',
+    price: 'R$ 90',
+    ideal: 'Holidays, summer sandal season, low-maintenance colour',
+  },
+  {
+    name: 'Luxury Pedicure',
+    desc: 'Our most indulgent foot treatment. Includes extended soak, full exfoliation, callus removal, paraffin wax dip, extended massage, and gel or regular polish. Pure relaxation.',
+    duration: '90 min',
+    price: 'R$ 130',
+    ideal: 'Treats, special occasions, dry or cracked heels',
+  },
+];
+
+const faqs = [
+  {
+    q: 'How often should I get a pedicure?',
+    a: 'For healthy feet, every 4–6 weeks is ideal. If you\'re treating a specific concern like thick skin or cracked heels, more frequent visits help achieve lasting results.',
+  },
+  {
+    q: 'What\'s included in the paraffin wax treatment?',
+    a: 'Your feet are dipped in warm, therapeutic paraffin wax, then wrapped to lock in heat and moisture. The wax is peeled away after a few minutes, leaving skin deeply softened. It\'s especially beneficial for dry or cracked heels.',
+  },
+  {
+    q: 'Can I get a pedicure if I have a nail fungus?',
+    a: 'Unfortunately not. We\'re unable to carry out services on nails with active infections. Please seek treatment from your GP first, and come back once it\'s fully resolved.',
+  },
+  {
+    q: 'Should I shave my legs before a pedicure?',
+    a: 'No need — in fact, it\'s better not to, as freshly shaved skin can be more sensitive. Just come as you are.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Pedicure Services — Luna Nails Pedra Lavrada',
+  description: 'Classic, gel, and luxury pedicures at Luna Nails, Pedra Lavrada - PB, 58180-000. Vegan products, relaxing treatments.',
+  provider: {
+    '@type': 'NailSalon',
+    name: 'Luna Nails',
+    address: { '@type': 'PostalAddress', streetAddress: 'R. Prof. Francisco Ferreira, 141', addressLocality: 'Pedra Lavrada', addressRegion: 'PB', postalCode: '58180-000', addressCountry: 'BR' },
+  },
+  areaServed: 'Pedra Lavrada',
+};
+---
+
+<BaseLayout
+  title="Pedicures — Classic, Gel & Luxury | Luna Nails Pedra Lavrada"
+  description="Pedicures relaxantes em Pedra Lavrada - PB. Classic a partir de R$ 60, Gel R$ 90, Luxo R$ 130. Produtos veganos, cuidado especializado."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+
+  <Header currentPage="/services" />
+  <main id="main-content">
+    <div class="page-hero">
+      <div class="container">
+        <p class="page-hero__label">Services</p>
+        <h1 class="page-hero__title">Pedicures</h1>
+        <p class="page-hero__description">
+          Foot care that goes beyond the surface. Relax, restore, and leave walking on air.
+        </p>
+      </div>
+    </div>
+
+    <section class="section section--light">
+      <div class="container">
+        <div class="service-detail-grid">
+          {services.map((svc, i) => (
+            <article class="service-detail-card" data-reveal data-delay={String(i + 1)}>
+              <div class="service-detail-card__head">
+                <h2 class="service-detail-card__name">{svc.name}</h2>
+                <span class="service-detail-card__price">{svc.price}</span>
+              </div>
+              <p class="service-detail-card__desc">{svc.desc}</p>
+              <div class="service-detail-card__meta">
+                <span class="service-detail-card__duration">{svc.duration}</span>
+                <span class="service-detail-card__ideal">Best for: {svc.ideal}</span>
+              </div>
+              <a href="/booking" class="btn btn-primary service-detail-card__cta">Book Now</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted" data-reveal>
+      <div class="container service-faq-wrap">
+        <header class="section-header">
+          <span class="section-label">Questions</span>
+          <h2 class="section-title">Pedicure FAQs</h2>
+        </header>
+        <FAQAccordion faqs={faqs} />
+        <p class="service-faq-more">More questions? <a href="/faq">Visit our full FAQ →</a></p>
+      </div>
+    </section>
+
+    <section class="section section--white service-nav-cta" data-reveal>
+      <div class="container">
+        <div class="service-nav-grid">
+          <a href="/services/nail-art" class="service-nav-card">
+            <span class="service-nav-card__label">Next</span>
+            <span class="service-nav-card__title">Extensions & Nail Art →</span>
+          </a>
+          <a href="/services" class="service-nav-card service-nav-card--secondary">
+            <span class="service-nav-card__label">All Services</span>
+            <span class="service-nav-card__title">View Full Menu</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .service-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-5);
+  }
+
+  .service-detail-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    transition: box-shadow var(--duration-base);
+  }
+
+  .service-detail-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .service-detail-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-3);
+  }
+
+  .service-detail-card__name {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+  }
+
+  .service-detail-card__price {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--color-accent);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .service-detail-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-body);
+    flex: 1;
+  }
+
+  .service-detail-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .service-detail-card__duration {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .service-detail-card__ideal {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .service-detail-card__cta {
+    align-self: flex-start;
+    font-size: var(--text-sm);
+  }
+
+  .service-faq-wrap {
+    max-width: 760px;
+  }
+
+  .service-faq-wrap .section-header {
+    margin-bottom: var(--sp-6);
+  }
+
+  .service-faq-more {
+    margin-top: var(--sp-5);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .service-faq-more a {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .service-nav-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-4);
+    max-width: 600px;
+  }
+
+  .service-nav-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding: var(--sp-4);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .service-nav-card:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent-light);
+  }
+
+  .service-nav-card--secondary { border-style: dashed; }
+
+  .service-nav-card__label {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .service-nav-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--color-text-primary);
+  }
+
+  @media (max-width: 900px) {
+    .service-detail-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .service-nav-grid { grid-template-columns: 1fr; max-width: 100%; }
+  }
+</style>

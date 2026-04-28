@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+
+const services = [
+  {
+    name: 'Classic Manicure',
+    desc: 'The foundation of great nail care. Includes filing and shaping, cuticle care, hand massage, and your choice of regular polish.',
+    duration: '45 min',
+    price: 'R$ 45',
+    ideal: 'Maintenance appointments, nail health, low-key colour',
+  },
+  {
+    name: 'Gel Manicure',
+    desc: 'Long-lasting gel colour cured under UV light. Chip-resistant finish that stays glossy for 2–3 weeks. Includes shaping and cuticle care.',
+    duration: '60 min',
+    price: 'R$ 75',
+    ideal: 'Events, holidays, busy lifestyles',
+  },
+  {
+    name: 'Russian Manicure',
+    desc: 'A precision dry technique using an e-file to remove cuticle and dead skin at the proximal fold. Delivers an ultra-clean, salon-fresh look that lasts longer between appointments.',
+    duration: '75 min',
+    price: 'R$ 110',
+    ideal: 'Clients who want the cleanest possible finish',
+  },
+  {
+    name: 'Nail Art Manicure',
+    desc: 'Custom hand-painted designs tailored to your vision. From minimal line work to intricate florals — bring your inspo and we\'ll create something unique.',
+    duration: '90 min',
+    price: 'R$ 140+',
+    ideal: 'Occasions, nail art lovers, self-expression',
+  },
+];
+
+const faqs = [
+  {
+    q: 'How long do gel nails last?',
+    a: 'Gel manicures typically last 2–3 weeks with proper aftercare. Daily cuticle oil and wearing gloves for cleaning will extend your wear significantly.',
+  },
+  {
+    q: 'What is a Russian Manicure and is it safe?',
+    a: 'The Russian manicure is a precise dry technique that removes the cuticle and dead skin around the nail plate using an e-file. In trained hands it is completely safe — our technicians are fully certified in this method.',
+  },
+  {
+    q: 'Can I get nail art on my natural nails?',
+    a: 'Absolutely. Nail art can be applied over natural nails, gel, or acrylics. Short nails are no barrier to great nail art — some of our most striking designs are on shorter lengths.',
+  },
+  {
+    q: 'How should I prep before my appointment?',
+    a: 'Remove any existing polish beforehand if you can. Avoid cutting your cuticles at home. Come moisturised but without any hand cream applied on the day — oils can affect gel adhesion.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Manicure Services — Luna Nails Pedra Lavrada',
+  description: 'Classic, gel, Russian, and nail art manicures at Luna Nails, Pedra Lavrada - PB, 58180-000. Vegan products, expert technicians.',
+  provider: {
+    '@type': 'NailSalon',
+    name: 'Luna Nails',
+    address: { '@type': 'PostalAddress', streetAddress: 'R. Prof. Francisco Ferreira, 141', addressLocality: 'Pedra Lavrada', addressRegion: 'PB', postalCode: '58180-000', addressCountry: 'BR' },
+  },
+  areaServed: 'Pedra Lavrada',
+};
+---
+
+<BaseLayout
+  title="Manicures — Classic, Gel & Russian | Luna Nails Pedra Lavrada"
+  description="Manicures em Pedra Lavrada - PB. Classic a partir de R$ 45, Gel R$ 75, Manicure Russa R$ 110, Nail Art R$ 140. Produtos veganos, profissionais certificadas."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+
+  <Header currentPage="/services" />
+  <main id="main-content">
+    <div class="page-hero">
+      <div class="container">
+        <p class="page-hero__label">Services</p>
+        <h1 class="page-hero__title">Manicures</h1>
+        <p class="page-hero__description">
+          From a quick polish refresh to precision Russian technique — find your perfect manicure.
+        </p>
+      </div>
+    </div>
+
+    <section class="section section--light">
+      <div class="container">
+        <div class="service-detail-grid">
+          {services.map((svc, i) => (
+            <article class="service-detail-card" data-reveal data-delay={String(i + 1)}>
+              <div class="service-detail-card__head">
+                <h2 class="service-detail-card__name">{svc.name}</h2>
+                <span class="service-detail-card__price">{svc.price}</span>
+              </div>
+              <p class="service-detail-card__desc">{svc.desc}</p>
+              <div class="service-detail-card__meta">
+                <span class="service-detail-card__duration">{svc.duration}</span>
+                <span class="service-detail-card__ideal">Best for: {svc.ideal}</span>
+              </div>
+              <a href="/booking" class="btn btn-primary service-detail-card__cta">Book Now</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted" data-reveal>
+      <div class="container service-faq-wrap">
+        <header class="section-header">
+          <span class="section-label">Questions</span>
+          <h2 class="section-title">Manicure FAQs</h2>
+        </header>
+        <FAQAccordion faqs={faqs} />
+        <p class="service-faq-more">More questions? <a href="/faq">Visit our full FAQ →</a></p>
+      </div>
+    </section>
+
+    <section class="section section--white service-nav-cta" data-reveal>
+      <div class="container">
+        <div class="service-nav-grid">
+          <a href="/services/pedicures" class="service-nav-card">
+            <span class="service-nav-card__label">Next</span>
+            <span class="service-nav-card__title">Pedicures →</span>
+          </a>
+          <a href="/services" class="service-nav-card service-nav-card--secondary">
+            <span class="service-nav-card__label">All Services</span>
+            <span class="service-nav-card__title">View Full Menu</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .service-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-5);
+  }
+
+  .service-detail-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    transition: box-shadow var(--duration-base);
+  }
+
+  .service-detail-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .service-detail-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-3);
+  }
+
+  .service-detail-card__name {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+  }
+
+  .service-detail-card__price {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--color-accent);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .service-detail-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-body);
+    flex: 1;
+  }
+
+  .service-detail-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .service-detail-card__duration {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .service-detail-card__ideal {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .service-detail-card__cta {
+    align-self: flex-start;
+    font-size: var(--text-sm);
+  }
+
+  .service-faq-wrap {
+    max-width: 760px;
+  }
+
+  .service-faq-wrap .section-header {
+    margin-bottom: var(--sp-6);
+  }
+
+  .service-faq-more {
+    margin-top: var(--sp-5);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .service-faq-more a {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .service-nav-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-4);
+    max-width: 600px;
+  }
+
+  .service-nav-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding: var(--sp-4);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .service-nav-card:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent-light);
+  }
+
+  .service-nav-card--secondary { border-style: dashed; }
+
+  .service-nav-card__label {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .service-nav-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--color-text-primary);
+  }
+
+  @media (max-width: 768px) {
+    .service-detail-grid { grid-template-columns: 1fr; }
+    .service-nav-grid { grid-template-columns: 1fr; max-width: 100%; }
+  }
+</style>

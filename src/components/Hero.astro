@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import heroImg from '../assets/images/art2.jpg';
+---
+
+<section class="hero" aria-label="Welcome to Luna Nails">
+  <Image
+    src={heroImg}
+    alt=""
+    aria-hidden="true"
+    class="hero__bg"
+    widths={[768, 1280, 1920]}
+    sizes="100vw"
+    quality={82}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="container hero__content" data-reveal>
+    <p class="hero__label">Pedra Lavrada's Luxury Nail Studio</p>
+    <h1 class="hero__headline">
+      Where artistry<br />meets care.
+    </h1>
+    <p class="hero__sub">
+      Expert nail services in the heart of Pedra Lavrada.<br class="hide-mobile" />
+      Walk in relaxed. Walk out confident.
+    </p>
+    <div class="hero__actions">
+      <a href="/booking" class="btn btn-primary">Book Your Appointment</a>
+      <a href="#gallery-preview" class="btn btn-ghost">See Our Work ↓</a>
+    </div>
+  </div>
+
+  <div class="hero__scroll-hint" aria-hidden="true">
+    <span></span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    z-index: 0;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      160deg,
+      rgba(10, 8, 6, 0.35) 0%,
+      rgba(10, 8, 6, 0.55) 60%,
+      rgba(10, 8, 6, 0.72) 100%
+    );
+    z-index: 1;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    padding-top: 80px; /* offset for fixed header */
+    max-width: 700px;
+  }
+
+  .hero__label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--sp-3);
+  }
+
+  .hero__headline {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-3xl), 7vw, var(--text-5xl));
+    font-weight: 300;
+    line-height: var(--leading-tight);
+    color: #fff;
+    margin-bottom: var(--sp-4);
+  }
+
+  .hero__sub {
+    font-size: clamp(var(--text-base), 2vw, var(--text-md));
+    color: rgba(255, 255, 255, 0.8);
+    line-height: var(--leading-body);
+    margin-bottom: var(--sp-6);
+    max-width: 50ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    align-items: center;
+  }
+
+  .hero__scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero__scroll-hint span {
+    display: block;
+    width: 1px;
+    height: 56px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.5));
+    animation: scrollLine 2.4s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%   { transform: scaleY(0); transform-origin: top; }
+    45%  { transform: scaleY(1); transform-origin: top; }
+    55%  { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  .hide-mobile {
+    display: inline;
+  }
+
+  @media (max-width: 480px) {
+    .hide-mobile { display: none; }
+    .hero__actions { flex-direction: column; align-items: flex-start; }
+    .hero__actions .btn { width: 100%; justify-content: center; }
+  }
+
+  /* Ensure hero content is immediately visible (no reveal delay here) */
+  [data-reveal].hero__content {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+
+<script>
+  /* Hero content fade-in on load */
+  const heroContent = document.querySelector('.hero__content');
+  if (heroContent) {
+    heroContent.style.opacity = '0';
+    heroContent.style.transform = 'translateY(20px)';
+    heroContent.style.transition = 'opacity 0.9s cubic-bezier(0.25,1,0.5,1), transform 0.9s cubic-bezier(0.25,1,0.5,1)';
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        heroContent.style.opacity = '1';
+        heroContent.style.transform = 'none';
+      }, 180);
+    });
+  }
+</script>

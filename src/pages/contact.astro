@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Entre em contato com Luna Nails. R. Prof. Francisco Ferreira, 141 - Centro, Pedra Lavrada - PB. Ligue +55 83 98123-4567 ou envie e-mail para luna.nails@outlook.com."
+>
+  <Header currentPage="/contact" />
+  <main id="main-content">
+    <div class="page-hero">
+      <div class="container">
+        <p class="page-hero__label">Get in Touch</p>
+        <h1 class="page-hero__title">Contact Us</h1>
+        <p class="page-hero__description">We'd love to hear from you. Book online for the fastest response.</p>
+      </div>
+    </div>
+
+    <section class="section section--light">
+      <div class="container contact-layout">
+        <!-- Info column -->
+        <div class="contact-info" data-reveal>
+          <div class="contact-block">
+            <h2 class="contact-block__title">Visit Us</h2>
+            <address class="contact-address">
+              <p>R. Prof. Francisco Ferreira, 141<br />Centro, Pedra Lavrada - PB, 58180-000</p>
+              <p>Ref: Praça Central, Centro</p>
+            </address>
+          </div>
+
+          <div class="contact-block">
+            <h2 class="contact-block__title">Hours</h2>
+            <table class="hours-table">
+              <tbody>
+                <tr><td>Monday – Saturday</td><td>9:00am – 7:00pm</td></tr>
+                <tr><td>Sunday</td><td>10:00am – 5:00pm</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="contact-block">
+            <h2 class="contact-block__title">Call or Email</h2>
+            <p><a href="tel:+5583981234567">+55 83 98123-4567</a></p>
+            <p><a href="mailto:luna.nails@outlook.com">luna.nails@outlook.com</a></p>
+          </div>
+
+          <!-- Google Maps embed placeholder -->
+          <div class="map-embed">
+            <iframe
+              title="Luna Nails location map"
+              src="https://maps.google.com/maps?q=R.+Prof.+Francisco+Ferreira,+141,+Centro,+Pedra+Lavrada,+PB,+58180-000,+Brasil&output=embed&z=16"
+              width="100%"
+              height="220"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Contact form -->
+        <div class="contact-form-wrap" data-reveal data-delay="2">
+          <h2 class="contact-form-wrap__title">Send a Message</h2>
+          <p class="contact-form-wrap__sub">We reply within 2–4 hours during working hours.</p>
+
+          <form
+            name="contact"
+            method="POST"
+            action="/contact?submitted=true"
+            netlify
+            netlify-honeypot="bot-field"
+            class="contact-form"
+            id="contact-form"
+            novalidate
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="visually-hidden">
+              <label>Don't fill this out: <input name="bot-field" /></label>
+            </p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" class="form-label">Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" class="form-input" required autocomplete="name" placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Email <span aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" class="form-input" required autocomplete="email" placeholder="your@email.com" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject" class="form-label">Subject</label>
+              <input type="text" id="subject" name="subject" class="form-input" placeholder="What's it about?" />
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="form-label">Message <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" class="form-textarea" required rows="5" placeholder="How can we help?"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--sp-10);
+    align-items: start;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+  }
+
+  .contact-block__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    margin-bottom: var(--sp-2);
+  }
+
+  .contact-address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+  }
+
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .hours-table td {
+    padding: var(--sp-1) 0;
+    color: var(--color-text-muted);
+  }
+
+  .hours-table td:first-child {
+    font-weight: 500;
+    color: var(--color-text-primary);
+    padding-right: var(--sp-4);
+  }
+
+  .contact-block a {
+    color: var(--color-accent);
+    font-weight: 500;
+    display: block;
+    margin-bottom: var(--sp-1);
+    transition: opacity var(--duration-fast);
+  }
+
+  .contact-block a:hover { opacity: 0.75; }
+
+  .map-embed {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+  }
+
+  /* Form */
+  .contact-form-wrap {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-6);
+  }
+
+  .contact-form-wrap__title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    margin-bottom: var(--sp-1);
+  }
+
+  .contact-form-wrap__sub {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--sp-5);
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-3);
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .form-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .form-label span {
+    color: var(--color-accent);
+  }
+
+  .form-input,
+  .form-textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    font-size: var(--text-base);
+    color: var(--color-text-primary);
+    transition: border-color var(--duration-fast);
+    appearance: none;
+  }
+
+  .form-input:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  .form-input::placeholder,
+  .form-textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.6;
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-submit {
+    align-self: flex-start;
+    margin-top: var(--sp-2);
+  }
+
+  @media (max-width: 900px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+    }
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // Basic client-side validation with accessible error messaging
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+
+  form?.addEventListener('submit', (e) => {
+    let valid = true;
+    const required = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]');
+
+    required.forEach((field) => {
+      const group = field.closest('.form-group');
+      group?.querySelector('.form-error')?.remove();
+
+      if (!field.value.trim()) {
+        valid = false;
+        field.setAttribute('aria-invalid', 'true');
+        const err = document.createElement('span');
+        err.className = 'form-error';
+        err.setAttribute('role', 'alert');
+        err.textContent = 'This field is required.';
+        group?.appendChild(err);
+      } else if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
+        valid = false;
+        field.setAttribute('aria-invalid', 'true');
+        const err = document.createElement('span');
+        err.className = 'form-error';
+        err.setAttribute('role', 'alert');
+        err.textContent = 'Please enter a valid email address.';
+        group?.appendChild(err);
+      } else {
+        field.removeAttribute('aria-invalid');
+      }
+    });
+
+    if (!valid) e.preventDefault();
+  });
+</script>
+
+<style is:global>
+  .form-error {
+    color: #c0392b;
+    font-size: var(--text-xs);
+    margin-top: 2px;
+  }
+
+  .form-input[aria-invalid="true"],
+  .form-textarea[aria-invalid="true"] {
+    border-color: #c0392b;
+  }
+</style>

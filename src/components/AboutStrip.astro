@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import interiorImg from '../assets/images/interior.jpg';
+---
+
+<section class="section section--white about-strip">
+  <div class="container about-strip__grid">
+    <div class="about-strip__text" data-reveal>
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">A Pedra Lavrada studio built on love for the craft</h2>
+      <p class="about-strip__body">
+        Founded in 2018, Luna Nails was born from a simple belief: that exceptional nail care
+        should feel like a ritual, not a chore. We combine technical precision with genuine
+        artistry, using only vegan, professional-grade products on every client.
+      </p>
+      <p class="about-strip__body">
+        Our small team of dedicated artists has created thousands of sets — from clean,
+        understated classics to show-stopping nail art. Every client leaves feeling seen,
+        cared for, and beautifully done.
+      </p>
+      <a href="/about" class="btn-text" style="margin-top: var(--sp-4); display: inline-block;">
+        Meet the team →
+      </a>
+    </div>
+
+    <figure class="about-strip__image" data-reveal data-delay="2">
+      <Image
+        src={interiorImg}
+        alt="The Luna Nails studio — clean, warm, welcoming manicure stations"
+        class="about-strip__img"
+        widths={[500, 800, 1100]}
+        sizes="(max-width: 768px) 100vw, 50vw"
+        quality={82}
+        loading="lazy"
+      />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .about-strip__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-10);
+    align-items: center;
+  }
+
+  .about-strip__body {
+    color: var(--color-text-muted);
+    line-height: var(--leading-body);
+    margin-bottom: var(--sp-3);
+  }
+
+  .about-strip__image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    position: relative;
+  }
+
+  .about-strip__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 768px) {
+    .about-strip__grid {
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+    }
+
+    /* Image appears first on mobile */
+    .about-strip__image {
+      order: -1;
+    }
+  }
+</style>

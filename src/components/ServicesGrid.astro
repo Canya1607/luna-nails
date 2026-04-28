@@ -1,0 +1,210 @@
+---
+import { Image } from 'astro:assets';
+import nailArtImg from '../assets/images/art3.webp';
+import gelImg from '../assets/images/art1.webp';
+
+const services = [
+  {
+    img: nailArtImg,
+    alt: 'Champagne gold metallic nail art',
+    title: 'Nail Art',
+    description: 'Custom hand-painted designs from minimalist to intricate.',
+    price: 'A partir de R$ 110',
+    href: '/services/nail-art',
+  },
+  {
+    img: gelImg,
+    alt: 'Purple glitter ombre gel nails',
+    title: 'Gel Nails',
+    description: 'Long-lasting gel colour that stays flawless for weeks.',
+    price: 'A partir de R$ 75',
+    href: '/services/gel-nails',
+  },
+  {
+    img: null,
+    alt: '',
+    title: 'Manicures',
+    description: 'Classic and luxury manicure treatments for every occasion.',
+    price: 'A partir de R$ 45',
+    href: '/services/manicures',
+    icon: true,
+  },
+  {
+    img: null,
+    alt: '',
+    title: 'Pedicures',
+    description: 'Full pedicure treatments including massage and exfoliation.',
+    price: 'A partir de R$ 60',
+    href: '/services/pedicures',
+    icon: true,
+  },
+];
+---
+
+<section class="section section--white services-section" id="services-overview">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title">Treatments &amp; Services</h2>
+      <p class="section-subtitle">
+        From everyday elegance to special occasion artistry — all in one serene Pedra Lavrada studio.
+      </p>
+    </header>
+
+    <div class="services-grid">
+      {services.map((service, i) => (
+        <article class="service-card" data-reveal data-delay={String((i % 4) + 1)}>
+          <a href={service.href} class="service-card__media-link" tabindex="-1" aria-hidden="true">
+            {service.img ? (
+              <Image
+                src={service.img}
+                alt={service.alt}
+                class="service-card__img"
+                widths={[400, 600]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                quality={82}
+                loading="lazy"
+              />
+            ) : (
+              <div class="service-card__placeholder">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </div>
+            )}
+          </a>
+          <div class="service-card__body">
+            <h3 class="service-card__title">
+              <a href={service.href}>{service.title}</a>
+            </h3>
+            <p class="service-card__desc">{service.description}</p>
+            <div class="service-card__footer">
+              <span class="service-card__price">{service.price}</span>
+              <a href="/booking" class="btn btn-secondary service-card__btn">Book</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="services-cta" data-reveal>
+      <a href="/services" class="btn-text">View full menu &amp; pricing →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-8);
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: box-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+  }
+
+  .service-card:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+  }
+
+  .service-card__media-link {
+    display: block;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+
+  .service-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .service-card:hover .service-card__img {
+    transform: scale(1.04);
+  }
+
+  .service-card__placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--color-accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+    aspect-ratio: 4/3;
+  }
+
+  .service-card__body {
+    padding: var(--sp-3);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: var(--sp-2);
+  }
+
+  .service-card__title a {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    color: var(--color-text-primary);
+    transition: color var(--duration-fast);
+  }
+
+  .service-card__title a:hover {
+    color: var(--color-accent);
+  }
+
+  .service-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-body);
+    flex: 1;
+  }
+
+  .service-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: var(--sp-2);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .service-card__price {
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: 500;
+    color: var(--color-accent);
+  }
+
+  .service-card__btn {
+    font-size: var(--text-xs);
+    padding: 0.4rem 1rem;
+  }
+
+  .services-cta {
+    text-align: center;
+  }
+
+  @media (max-width: 1024px) {
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

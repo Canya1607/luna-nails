@@ -1,0 +1,353 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import { Image } from 'astro:assets';
+import art2 from '../../assets/images/art2.jpg';
+import art4 from '../../assets/images/art4.avif';
+
+const faqs = [
+  {
+    q: 'What exactly is gel nail polish?',
+    a: 'Gel polish is a thicker, polymer-based formula that is cured (hardened) under UV or LED light. Unlike regular polish, it won\'t smudge, chip easily, or require a long drying time. The result is a glossy, durable finish that lasts 2–3 weeks.',
+  },
+  {
+    q: 'Is gel polish safe for my nails?',
+    a: 'Yes — when applied and removed correctly. The key is professional removal: never peel or pick gel off, as this removes layers of the natural nail plate. Our acetone-soak removal process keeps your nails healthy.',
+  },
+  {
+    q: 'How is gel different from shellac?',
+    a: 'Shellac is a brand name (by CND) for a hybrid gel-polish. In practice, the terms are often used interchangeably. All our gel services use professional-grade products with the same UV-cured, long-wearing result.',
+  },
+  {
+    q: 'Can I get gel on short or bitten nails?',
+    a: 'Yes. Gel polish works beautifully on short nails and can actually help with nail biting by making nails feel stronger and more polished. For very short nails, our technicians can also suggest a builder gel overlay to add subtle length.',
+  },
+  {
+    q: 'How do I remove gel polish at home if I have to?',
+    a: 'Soak a cotton pad in pure acetone, place over the nail, and wrap in foil for 10–15 minutes. Gently push off the softened gel with an orangewood stick — never scrape or force. But we\'d always recommend a professional removal for the healthiest outcome.',
+  },
+  {
+    q: 'What\'s a gel overlay vs. gel extensions?',
+    a: 'A gel overlay applies builder gel directly over your natural nail for added strength and a smooth surface — no extra length. Gel extensions use a form or tip to build out beyond your natural nail tip, adding length. Overlays are great for strengthening; extensions are for length.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Gel Nail Services — Luna Nails Pedra Lavrada',
+  description: 'Gel manicures, gel overlays, and gel extensions at Luna Nails, Pedra Lavrada - PB, 58180-000. Long-lasting, chip-resistant finish.',
+  provider: {
+    '@type': 'NailSalon',
+    name: 'Luna Nails',
+    address: { '@type': 'PostalAddress', streetAddress: 'R. Prof. Francisco Ferreira, 141', addressLocality: 'Pedra Lavrada', addressRegion: 'PB', postalCode: '58180-000', addressCountry: 'BR' },
+  },
+  areaServed: 'Pedra Lavrada',
+};
+---
+
+<BaseLayout
+  title="Gel Nails — O que Esperar | Luna Nails Pedra Lavrada"
+  description="Tudo sobre unhas em gel na Luna Nails, Pedra Lavrada - PB. Manicure gel a partir de R$ 75, extensões em gel R$ 170. Cor duradoura, sem lascas."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+
+  <Header currentPage="/services" />
+  <main id="main-content">
+    <div class="page-hero">
+      <div class="container">
+        <p class="page-hero__label">Services</p>
+        <h1 class="page-hero__title">Gel Nails</h1>
+        <p class="page-hero__description">
+          Long-lasting colour, perfect finish. Everything you need to know about our gel services.
+        </p>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <section class="section section--white">
+      <div class="container gel-intro">
+        <div class="gel-intro__text" data-reveal>
+          <span class="section-label">Why Gel?</span>
+          <h2 class="section-title">2–3 weeks of perfection</h2>
+          <p>Gel nail polish is cured under LED light to create a chip-resistant, high-gloss finish that lasts far longer than regular polish. No smudges when you leave, no chips the next morning — just beautiful nails that stay looking fresh.</p>
+          <p>At Luna Nails we use professional-grade gel products from brands we trust, applied by certified technicians who understand nail health as much as nail aesthetics.</p>
+          <a href="/booking" class="btn btn-primary">Book a Gel Manicure</a>
+        </div>
+        <div class="gel-intro__images" data-reveal data-delay="2">
+          <figure class="gel-intro__photo gel-intro__photo--top">
+            <Image src={art2} alt="Minimalist gel French tip manicure — clean white swirl on almond nails" class="gel-intro__img" widths={[400, 600]} sizes="(max-width: 768px) 100vw, 45vw" quality={85} loading="eager" />
+          </figure>
+          <figure class="gel-intro__photo gel-intro__photo--bottom">
+            <Image src={art4} alt="Luxury gel nail art — editorial close-up" class="gel-intro__img" widths={[400, 600]} sizes="(max-width: 768px) 100vw, 45vw" quality={85} loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="section section--tinted" data-reveal>
+      <div class="container">
+        <header class="section-header section-header--center">
+          <span class="section-label">At a Glance</span>
+          <h2 class="section-title">Gel Options Compared</h2>
+        </header>
+        <div class="gel-compare-grid">
+          <div class="gel-compare-card">
+            <h3>Gel Manicure</h3>
+            <p class="gel-compare-card__price">a partir de R$ 75</p>
+            <ul class="gel-compare-card__list" role="list">
+              <li>Applied over natural nail</li>
+              <li>2–3 weeks chip-free wear</li>
+              <li>60 minute appointment</li>
+              <li>Best for: colour and shine</li>
+            </ul>
+            <a href="/booking" class="btn btn-primary">Book</a>
+          </div>
+          <div class="gel-compare-card gel-compare-card--featured">
+            <span class="gel-compare-card__badge">Most Popular</span>
+            <h3>Gel Overlay</h3>
+            <p class="gel-compare-card__price">a partir de R$ 90</p>
+            <ul class="gel-compare-card__list" role="list">
+              <li>Builder gel over natural nail</li>
+              <li>Adds strength, no length</li>
+              <li>Great for nail biters</li>
+              <li>Best for: strength + colour</li>
+            </ul>
+            <a href="/booking" class="btn btn-primary">Book</a>
+          </div>
+          <div class="gel-compare-card">
+            <h3>Gel Extensions</h3>
+            <p class="gel-compare-card__price">a partir de R$ 170</p>
+            <ul class="gel-compare-card__list" role="list">
+              <li>Adds length beyond natural tip</li>
+              <li>Flexible, natural-feeling</li>
+              <li>90 minute appointment</li>
+              <li>Best for: length and drama</li>
+            </ul>
+            <a href="/booking" class="btn btn-primary">Book</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--light" data-reveal>
+      <div class="container service-faq-wrap">
+        <header class="section-header">
+          <span class="section-label">Questions</span>
+          <h2 class="section-title">Gel Nail FAQs</h2>
+        </header>
+        <FAQAccordion faqs={faqs} />
+        <p class="service-faq-more">More questions? <a href="/faq">Visit our full FAQ →</a></p>
+      </div>
+    </section>
+
+    <section class="section section--white service-nav-cta" data-reveal>
+      <div class="container">
+        <div class="service-nav-grid">
+          <a href="/services/manicures" class="service-nav-card">
+            <span class="service-nav-card__label">Browse</span>
+            <span class="service-nav-card__title">All Manicures →</span>
+          </a>
+          <a href="/services" class="service-nav-card service-nav-card--secondary">
+            <span class="service-nav-card__label">All Services</span>
+            <span class="service-nav-card__title">View Full Menu</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .gel-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-10);
+    align-items: center;
+  }
+
+  .gel-intro__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .gel-intro__text p {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    line-height: var(--leading-body);
+  }
+
+  .gel-intro__images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-3);
+  }
+
+  .gel-intro__photo {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .gel-intro__photo--top { margin-top: 0; }
+  .gel-intro__photo--bottom { margin-top: var(--sp-6); }
+
+  .gel-intro__img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+  }
+
+  /* Comparison */
+  .gel-compare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-4);
+  }
+
+  .gel-compare-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    position: relative;
+  }
+
+  .gel-compare-card--featured {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-light);
+  }
+
+  .gel-compare-card__badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-accent);
+    color: #fff;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.85rem;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+  }
+
+  .gel-compare-card h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+  }
+
+  .gel-compare-card__price {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    color: var(--color-accent);
+    font-weight: 400;
+  }
+
+  .gel-compare-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    flex: 1;
+  }
+
+  .gel-compare-card__list li {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    padding-left: var(--sp-3);
+    position: relative;
+  }
+
+  .gel-compare-card__list li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+  }
+
+  .gel-compare-card .btn {
+    align-self: flex-start;
+    font-size: var(--text-sm);
+    margin-top: auto;
+  }
+
+  .service-faq-wrap {
+    max-width: 760px;
+  }
+
+  .service-faq-wrap .section-header {
+    margin-bottom: var(--sp-6);
+  }
+
+  .service-faq-more {
+    margin-top: var(--sp-5);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .service-faq-more a {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .service-nav-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-4);
+    max-width: 600px;
+  }
+
+  .service-nav-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding: var(--sp-4);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .service-nav-card:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent-light);
+  }
+
+  .service-nav-card--secondary { border-style: dashed; }
+
+  .service-nav-card__label {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .service-nav-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--color-text-primary);
+  }
+
+  @media (max-width: 900px) {
+    .gel-intro { grid-template-columns: 1fr; }
+    .gel-intro__images { order: -1; }
+    .gel-compare-grid { grid-template-columns: 1fr; max-width: 480px; }
+  }
+
+  @media (max-width: 600px) {
+    .service-nav-grid { grid-template-columns: 1fr; max-width: 100%; }
+  }
+</style>

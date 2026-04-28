@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+
+const sections = [
+  {
+    heading: 'Booking & Appointments',
+    faqs: [
+      {
+        q: 'How do I book an appointment?',
+        a: 'You can book online 24/7 via our booking page — no account required. You can also call us on +55 83 98123-4567 or email luna.nails@outlook.com during opening hours.',
+      },
+      {
+        q: 'How far in advance should I book?',
+        a: 'We recommend booking at least 3–5 days in advance, especially for weekend slots and longer services like nail art or extensions. Same-day bookings are sometimes available — call us to check.',
+      },
+      {
+        q: 'Can I choose my nail technician?',
+        a: 'Yes. When booking online you can select your preferred artist. Each technician has their own availability, so choosing a specific person may limit available slots.',
+      },
+      {
+        q: 'Do I need to pay a deposit?',
+        a: 'A deposit is required for appointments over 90 minutes or valued at R$ 140+. This is deducted from your final bill. Deposits are fully refundable with more than 24 hours\' notice.',
+      },
+    ],
+  },
+  {
+    heading: 'Cancellation & Rescheduling',
+    faqs: [
+      {
+        q: 'What is your cancellation policy?',
+        a: 'We ask for at least 24 hours\' notice for cancellations or rescheduling. Cancellations with less than 24 hours\' notice may result in your deposit being forfeited or a R$ 35 late-cancellation fee for non-deposit bookings.',
+      },
+      {
+        q: 'What if I need to reschedule?',
+        a: 'Rescheduling is free with 24+ hours\' notice. Just call or email us and we\'ll find you an alternative slot. If you reschedule within 24 hours, normal cancellation terms apply.',
+      },
+      {
+        q: 'What happens if I\'m late?',
+        a: 'Please let us know if you\'re running late. We can usually accommodate up to 10 minutes. Beyond that, we may need to shorten your service or reschedule to avoid impacting the next client.',
+      },
+    ],
+  },
+  {
+    heading: 'Services & Products',
+    faqs: [
+      {
+        q: 'Are all your products vegan and cruelty-free?',
+        a: 'Yes. All products used at Luna Nails are 100% vegan-friendly and cruelty-free. We carefully vet every brand we work with to ensure they share our commitment to clean, ethical beauty.',
+      },
+      {
+        q: 'How long does gel nail polish last?',
+        a: 'Gel nails typically last 2–3 weeks with proper aftercare. Longevity depends on your lifestyle, nail growth rate, and how well you follow our aftercare advice. We recommend a light cuticle oil daily to extend wear.',
+      },
+      {
+        q: 'What\'s the difference between gel and acrylic extensions?',
+        a: 'Acrylic extensions are formed from a liquid-and-powder mix and are very durable — great for length and structure. Gel extensions use a softer gel material that\'s more flexible and looks more natural. Both require infills every 3–4 weeks.',
+      },
+      {
+        q: 'Do you offer nail art on natural nails?',
+        a: 'Absolutely. Nail art can be applied over natural nails, gel, or acrylic. From simple line work to intricate hand-painted designs, our artists love creating custom looks. Browse our gallery for inspiration.',
+      },
+      {
+        q: 'Can I bring inspo photos?',
+        a: 'Please do! Saving reference images to your phone before your appointment helps us understand exactly what you\'re looking for. We\'ll always give honest advice on what\'s achievable for your nail length and condition.',
+      },
+    ],
+  },
+  {
+    heading: 'Hygiene & Safety',
+    faqs: [
+      {
+        q: 'How do you sterilise your tools?',
+        a: 'All metal tools are sterilised using a hospital-grade autoclave between every client. Files, buffers, and any single-use items are discarded after each appointment. Our stations are fully sanitised between visits.',
+      },
+      {
+        q: 'Is the Russian Manicure safe?',
+        a: 'In trained hands, yes. Our technicians are fully certified in the Russian manicure technique. This dry method requires precision — please always book this service with a trained specialist rather than attempting it at home.',
+      },
+      {
+        q: 'I have a nail infection — can I still come in?',
+        a: 'We\'re unable to carry out services on nails with an active bacterial or fungal infection. Please see your GP or pharmacist first. Once fully healed, we\'d love to welcome you in.',
+      },
+    ],
+  },
+  {
+    heading: 'Aftercare & Maintenance',
+    faqs: [
+      {
+        q: 'How should I care for my nails after an appointment?',
+        a: 'Avoid prolonged water exposure for 24 hours after gel services. Wear gloves when cleaning with chemicals. Apply cuticle oil daily — we sell our favourite options in-studio. Avoid using your nails as tools!',
+      },
+      {
+        q: 'How often should I get infills?',
+        a: 'We recommend infills every 2–3 weeks for acrylics and every 3 weeks for gel extensions. Leaving it longer can cause lifting, which may damage your natural nail underneath.',
+      },
+      {
+        q: 'Can I remove gel polish at home?',
+        a: 'We\'d always recommend professional removal to protect your natural nails. If you must remove at home, use acetone-soaked cotton pads and foil wraps — never peel or pick. Come in for a removal appointment if you\'re unsure.',
+      },
+    ],
+  },
+];
+
+const allFaqs = sections.flatMap((s) => s.faqs);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ"
+  description="Respostas às perguntas frequentes sobre agendamento, cancelamentos, produtos, higiene e cuidados pós-procedimento na Luna Nails, Pedra Lavrada - PB."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <Header currentPage="/faq" />
+  <main id="main-content">
+    <div class="page-hero">
+      <div class="container">
+        <p class="page-hero__label">Help</p>
+        <h1 class="page-hero__title">Frequently Asked Questions</h1>
+        <p class="page-hero__description">
+          Can't find your answer? <a href="/contact" class="hero-link">Get in touch →</a>
+        </p>
+      </div>
+    </div>
+
+    <section class="section section--light">
+      <div class="container faq-layout">
+        <!-- Sticky section nav -->
+        <nav class="faq-nav" aria-label="FAQ sections">
+          <p class="faq-nav__label">Jump to</p>
+          <ul role="list">
+            {sections.map((s, i) => (
+              <li>
+                <a href={`#faq-section-${i}`} class="faq-nav__link">{s.heading}</a>
+              </li>
+            ))}
+          </ul>
+          <a href="/contact" class="btn btn-secondary faq-nav__cta">Still have questions?</a>
+        </nav>
+
+        <!-- FAQ sections -->
+        <div class="faq-content">
+          {sections.map((section, i) => (
+            <div class="faq-section" id={`faq-section-${i}`} data-reveal>
+              <h2 class="faq-section__title">{section.heading}</h2>
+              <FAQAccordion faqs={section.faqs} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted faq-bottom-cta" data-reveal>
+      <div class="container">
+        <p class="faq-bottom-cta__text">Ready to book your next appointment?</p>
+        <a href="/booking" class="btn btn-primary">Book Now</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .hero-link {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: var(--sp-10);
+    align-items: start;
+  }
+
+  .faq-nav {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .faq-nav__label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--sp-1);
+  }
+
+  .faq-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .faq-nav__link {
+    display: block;
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    border-radius: var(--radius-sm);
+    transition: color var(--duration-fast), background-color var(--duration-fast);
+    line-height: 1.4;
+  }
+
+  .faq-nav__link:hover {
+    color: var(--color-accent);
+    background: var(--color-accent-light);
+  }
+
+  .faq-nav__cta {
+    font-size: var(--text-xs);
+    text-align: center;
+    justify-content: center;
+    margin-top: var(--sp-3);
+  }
+
+  .faq-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-10);
+  }
+
+  .faq-section__title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    margin-bottom: var(--sp-4);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .faq-bottom-cta {
+    text-align: center;
+  }
+
+  .faq-bottom-cta .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-4);
+  }
+
+  .faq-bottom-cta__text {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 900px) {
+    .faq-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .faq-nav {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-2);
+      padding-bottom: var(--sp-4);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .faq-nav__label { display: none; }
+
+    .faq-nav ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--sp-1);
+    }
+
+    .faq-nav__link { white-space: nowrap; }
+  }
+</style>

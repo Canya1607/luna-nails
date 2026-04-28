@@ -1,0 +1,123 @@
+---
+const reviews = [
+  {
+    quote: 'Absolutely stunning work. My gel nails lasted three weeks without a single chip. I\'ve never had a set this perfect.',
+    author: 'Sophie M.',
+    service: 'Gel Manicure',
+    stars: 5,
+  },
+  {
+    quote: 'The nail art was beyond my expectations. Intricate, precise, and so creative. I get compliments everywhere I go.',
+    author: 'Emma R.',
+    service: 'Nail Art',
+    stars: 5,
+  },
+  {
+    quote: 'Such a relaxing experience from start to finish. The team is so professional and the studio feels like a little sanctuary.',
+    author: 'Isabelle K.',
+    service: 'Luxury Pedicure',
+    stars: 5,
+  },
+];
+---
+
+<section class="section section--tinted testimonials-section">
+  <div class="container">
+    <header class="section-header section-header--center" data-reveal>
+      <span class="section-label">Client Reviews</span>
+      <h2 class="section-title">What Our Clients Say</h2>
+    </header>
+
+    <div class="testimonials-grid">
+      {reviews.map((review, i) => (
+        <blockquote class="testimonial-card" data-reveal data-delay={String(i + 1)}>
+          <div class="testimonial-card__stars" aria-label={`${review.stars} out of 5 stars`}>
+            {'★'.repeat(review.stars)}
+          </div>
+          <p class="testimonial-card__quote">"{review.quote}"</p>
+          <footer class="testimonial-card__footer">
+            <strong class="testimonial-card__author">{review.author}</strong>
+            <span class="testimonial-card__service">{review.service}</span>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+
+    <div class="testimonials-cta" data-reveal>
+      <a href="/booking" class="btn btn-primary">Book Your Appointment</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-10);
+  }
+
+  .testimonial-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    transition: box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .testimonial-card:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  }
+
+  .testimonial-card__stars {
+    color: var(--color-accent);
+    font-size: var(--text-base);
+    letter-spacing: 2px;
+  }
+
+  .testimonial-card__quote {
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-style: italic;
+    font-weight: 400;
+    line-height: var(--leading-snug);
+    color: var(--color-text-primary);
+    flex: 1;
+  }
+
+  .testimonial-card__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .testimonial-card__author {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .testimonial-card__service {
+    font-size: var(--text-xs);
+    color: var(--color-accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .testimonials-cta {
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+  }
+</style>

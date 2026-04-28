@@ -1,0 +1,178 @@
+---
+interface FAQ {
+  question: string;
+  answer: string;
+  id?: string;
+}
+
+interface Props {
+  faqs: FAQ[];
+  showCta?: boolean;
+}
+
+const { faqs, showCta = true } = Astro.props;
+---
+
+<div class="faq-accordion" role="list">
+  {faqs.map((faq, i) => {
+    const id = faq.id ?? `faq-${i}`;
+    return (
+      <div class="accordion__item" role="listitem" id={id}>
+        <h3 class="accordion__heading">
+          <button
+            class="accordion__trigger"
+            aria-expanded="false"
+            aria-controls={`${id}-panel`}
+            id={`${id}-btn`}
+          >
+            <span>{faq.question}</span>
+            <svg class="accordion__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </h3>
+        <div
+          class="accordion__panel"
+          id={`${id}-panel`}
+          role="region"
+          aria-labelledby={`${id}-btn`}
+        >
+          <div class="accordion__panel-inner">
+            <p>{faq.answer}</p>
+          </div>
+        </div>
+      </div>
+    );
+  })}
+</div>
+
+{showCta && (
+  <p class="faq-cta" data-reveal>
+    Still have questions?&nbsp;
+    <a href="/contact" class="btn-text">Contact us →</a>
+  </p>
+)}
+
+<style>
+  .faq-accordion {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .accordion__item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .accordion__heading {
+    margin: 0;
+  }
+
+  .accordion__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding: var(--sp-4) 0;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--color-text-primary);
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color var(--duration-fast);
+  }
+
+  .accordion__trigger:hover {
+    color: var(--color-accent);
+  }
+
+  .accordion__trigger[aria-expanded="true"] {
+    color: var(--color-accent);
+  }
+
+  .accordion__icon {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .accordion__trigger[aria-expanded="true"] .accordion__icon {
+    transform: rotate(180deg);
+    color: var(--color-accent);
+  }
+
+  .accordion__panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--duration-slow) var(--ease-out);
+  }
+
+  .accordion__panel-inner {
+    padding-bottom: var(--sp-4);
+    color: var(--color-text-muted);
+    line-height: var(--leading-body);
+    font-size: var(--text-base);
+  }
+
+  .faq-cta {
+    margin-top: var(--sp-6);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+</style>
+
+<script>
+  function initAccordion(container: Element) {
+    const items = container.querySelectorAll<HTMLElement>('.accordion__item');
+
+    function close(item: HTMLElement) {
+      const trigger = item.querySelector<HTMLButtonElement>('.accordion__trigger');
+      const panel = item.querySelector<HTMLElement>('.accordion__panel');
+      if (!trigger || !panel) return;
+      trigger.setAttribute('aria-expanded', 'false');
+      panel.style.maxHeight = '0';
+    }
+
+    function open(item: HTMLElement) {
+      const trigger = item.querySelector<HTMLButtonElement>('.accordion__trigger');
+      const panel = item.querySelector<HTMLElement>('.accordion__panel');
+      const inner = panel?.querySelector<HTMLElement>('.accordion__panel-inner');
+      if (!trigger || !panel || !inner) return;
+      trigger.setAttribute('aria-expanded', 'true');
+      panel.style.maxHeight = inner.scrollHeight + 'px';
+    }
+
+    items.forEach((item) => {
+      const trigger = item.querySelector<HTMLButtonElement>('.accordion__trigger');
+      trigger?.addEventListener('click', () => {
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        // Close all
+        items.forEach((other) => {
+          if (other !== item) close(other);
+        });
+        // Toggle current
+        isOpen ? close(item) : open(item);
+      });
+
+      // Keyboard: Up/Down arrow navigation between triggers
+      trigger?.addEventListener('keydown', (e) => {
+        const triggers = Array.from(container.querySelectorAll<HTMLElement>('.accordion__trigger'));
+        const idx = triggers.indexOf(trigger);
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          triggers[(idx + 1) % triggers.length]?.focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          triggers[(idx - 1 + triggers.length) % triggers.length]?.focus();
+        }
+      });
+    });
+  }
+
+  document.querySelectorAll('.faq-accordion').forEach(initAccordion);
+</script>

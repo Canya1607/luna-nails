@@ -1,0 +1,78 @@
+---
+const stats = [
+  { value: '★★★★★', label: '4.9 Rating' },
+  { value: '500+', label: 'Happy Clients' },
+  { value: 'Est. 2018', label: 'Pedra Lavrada' },
+  { value: 'Vegan', label: 'Products' },
+];
+---
+
+<div class="trust-bar">
+  <div class="container">
+    <ul class="trust-bar__list" role="list">
+      {stats.map((stat, i) => (
+        <>
+          <li class="trust-bar__item" data-reveal data-delay={String(i + 1)}>
+            <strong class="trust-bar__value">{stat.value}</strong>
+            <span class="trust-bar__label">{stat.label}</span>
+          </li>
+          {i < stats.length - 1 && (
+            <li class="trust-bar__divider" aria-hidden="true" />
+          )}
+        </>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .trust-bar {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--sp-4);
+  }
+
+  .trust-bar__list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+  }
+
+  .trust-bar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
+  }
+
+  .trust-bar__value {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    color: var(--color-accent);
+    line-height: 1;
+  }
+
+  .trust-bar__label {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .trust-bar__divider {
+    width: 1px;
+    height: 36px;
+    background-color: var(--color-border);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 480px) {
+    .trust-bar__divider { display: none; }
+    .trust-bar__list { gap: var(--sp-5); }
+  }
+</style>

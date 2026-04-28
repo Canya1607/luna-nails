@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import art1 from '../assets/images/art1.webp';
+import art2 from '../assets/images/art2.jpg';
+import art3 from '../assets/images/art3.webp';
+import art4 from '../assets/images/art4.avif';
+
+// Static placeholder grid — replace with live Instagram embed post-launch
+const posts = [art1, art2, art3, art4, art1, art3];
+---
+
+<section class="section section--light social-feed">
+  <div class="container">
+    <header class="section-header section-header--center" data-reveal>
+      <span class="section-label">Instagram</span>
+      <h2 class="section-title">Follow Along</h2>
+      <p class="section-subtitle">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-handle">
+          @lunanails.london
+        </a>
+      </p>
+    </header>
+
+    <div class="social-grid">
+      {posts.map((post, i) => (
+        <a
+          href="https://instagram.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-post"
+          data-reveal
+          data-delay={String((i % 4) + 1)}
+          aria-label={`View post ${i + 1} on Instagram`}
+        >
+          <Image
+            src={post}
+            alt=""
+            class="social-post__img"
+            widths={[200, 400]}
+            sizes="(max-width: 640px) 30vw, 16vw"
+            quality={75}
+            loading="lazy"
+          />
+          <div class="social-post__overlay" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- TODO: Replace static grid with live Instagram Basic Display API feed post-launch -->
+
+<style>
+  .social-handle {
+    color: var(--color-accent);
+    font-weight: 500;
+    transition: opacity var(--duration-fast);
+  }
+  .social-handle:hover {
+    opacity: 0.75;
+  }
+
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--sp-1);
+  }
+
+  .social-post {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    display: block;
+  }
+
+  .social-post__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .social-post__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--duration-base);
+  }
+
+  .social-post:hover .social-post__img {
+    transform: scale(1.06);
+  }
+
+  .social-post:hover .social-post__overlay {
+    opacity: 1;
+  }
+
+  @media (max-width: 640px) {
+    .social-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

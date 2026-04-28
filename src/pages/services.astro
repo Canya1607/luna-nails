@@ -1,0 +1,321 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const categories = [
+  {
+    id: 'manicures',
+    title: 'Manicures',
+    href: '/services/manicures',
+    services: [
+      { name: 'Classic Manicure', desc: 'Filing, shaping, cuticle care, and polish', duration: '45 min', price: 'R$ 45' },
+      { name: 'Gel Manicure', desc: 'Long-lasting gel colour with glossy finish', duration: '60 min', price: 'R$ 75' },
+      { name: 'Russian Manicure', desc: 'Precision dry manicure technique', duration: '75 min', price: 'R$ 110' },
+      { name: 'Nail Art Manicure', desc: 'Custom hand-painted designs', duration: '90 min', price: 'R$ 140+' },
+    ],
+  },
+  {
+    id: 'pedicures',
+    title: 'Pedicures',
+    href: '/services/pedicures',
+    services: [
+      { name: 'Classic Pedicure', desc: 'Soak, exfoliate, massage and polish', duration: '60 min', price: 'R$ 60' },
+      { name: 'Gel Pedicure', desc: 'Classic pedicure with gel finish', duration: '75 min', price: 'R$ 90' },
+      { name: 'Luxury Pedicure', desc: 'Full spa treatment with paraffin wax', duration: '90 min', price: 'R$ 130' },
+    ],
+  },
+  {
+    id: 'enhancements',
+    title: 'Enhancements',
+    href: '/services/nail-art',
+    services: [
+      { name: 'Acrylic Extensions', desc: 'Full set of acrylic extensions', duration: '90 min', price: 'R$ 150' },
+      { name: 'Gel Extensions', desc: 'Softer, flexible extension alternative', duration: '90 min', price: 'R$ 170' },
+      { name: 'Infill (Acrylic)', desc: 'Maintenance of existing acrylic set', duration: '60 min', price: 'R$ 90' },
+      { name: 'Nail Repair', desc: 'Repair of broken or lifted nails', duration: '30 min', price: 'R$ 35' },
+    ],
+  },
+  {
+    id: 'addons',
+    title: 'Add-ons',
+    href: '/services/nail-art',
+    services: [
+      { name: 'Nail Art (per nail)', desc: 'Freehand designs on individual nails', duration: '—', price: 'R$ 8–R$ 25' },
+      { name: 'Chrome / Mirror Powder', desc: 'Metallic chrome finish', duration: '—', price: 'R$ 20' },
+      { name: 'Paraffin Wax Treatment', desc: 'Softening wax treatment for hands or feet', duration: '—', price: 'R$ 30' },
+      { name: 'Cuticle Oil Treatment', desc: 'Nourishing oil finish', duration: '—', price: 'R$ 15' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Services &amp; Pricing"
+  description="Menu completo da Luna Nails, Pedra Lavrada - PB. Manicures gel a partir de R$ 75, nail art R$ 110, pedicures, extensões e muito mais. Agende online hoje."
+>
+  <Header currentPage="/services" />
+  <main id="main-content">
+    <div class="page-hero">
+      <div class="container">
+        <p class="page-hero__label">Menu</p>
+        <h1 class="page-hero__title">Services &amp; Pricing</h1>
+        <p class="page-hero__description">
+          All prices are inclusive of consultation and aftercare advice.
+          <a href="/booking" class="inline-book-link">Book online →</a>
+        </p>
+      </div>
+    </div>
+
+    <section class="section section--light">
+      <div class="container services-layout">
+        <!-- Sticky sidebar nav -->
+        <nav class="services-sidebar" aria-label="Service categories">
+          <ul role="list">
+            {categories.map((cat) => (
+              <li>
+                <a href={`#${cat.id}`} class="services-sidebar__link">{cat.title}</a>
+              </li>
+            ))}
+          </ul>
+          <a href="/booking" class="btn btn-primary services-sidebar__cta">Book Now</a>
+        </nav>
+
+        <!-- Service categories -->
+        <div class="services-content">
+          {categories.map((cat) => (
+            <div class="service-category" id={cat.id} data-reveal>
+              <div class="service-category__header">
+                <h2 class="service-category__title">{cat.title}</h2>
+                <a href={cat.href} class="btn-text">Learn more →</a>
+              </div>
+              <div class="service-table">
+                {cat.services.map((svc) => (
+                  <div class="service-row">
+                    <div class="service-row__info">
+                      <span class="service-row__name">{svc.name}</span>
+                      <span class="service-row__desc">{svc.desc}</span>
+                    </div>
+                    <div class="service-row__meta">
+                      <span class="service-row__duration">{svc.duration}</span>
+                      <span class="service-row__price">{svc.price}</span>
+                      <a href="/booking" class="btn btn-secondary service-row__btn">Book</a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <div class="services-policy" data-reveal>
+            <h3>Booking &amp; Cancellation</h3>
+            <p>A deposit may be required for certain services. We ask for 24 hours' notice for cancellations — late cancellations may incur a charge. <a href="/faq#cancellation">Full policy →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .inline-book-link {
+    color: var(--color-accent);
+    font-weight: 500;
+    margin-left: var(--sp-2);
+  }
+
+  .services-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: var(--sp-10);
+    align-items: start;
+  }
+
+  /* Sticky sidebar */
+  .services-sidebar {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .services-sidebar ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .services-sidebar__link {
+    display: block;
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    border-radius: var(--radius-sm);
+    transition: color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .services-sidebar__link:hover {
+    color: var(--color-accent);
+    background: var(--color-accent-light);
+  }
+
+  .services-sidebar__cta {
+    font-size: var(--text-xs);
+    text-align: center;
+    justify-content: center;
+    margin-top: var(--sp-2);
+  }
+
+  /* Service categories */
+  .service-category {
+    padding-bottom: var(--sp-10);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--sp-10);
+  }
+
+  .service-category:last-of-type {
+    border-bottom: none;
+  }
+
+  .service-category__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: var(--sp-4);
+  }
+
+  .service-category__title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 400;
+  }
+
+  /* Service table */
+  .service-table {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+
+  .service-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color var(--duration-fast);
+  }
+
+  .service-row:last-child { border-bottom: none; }
+
+  .service-row:hover { background-color: var(--color-bg); }
+
+  .service-row__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+  }
+
+  .service-row__name {
+    font-weight: 500;
+    font-size: var(--text-base);
+  }
+
+  .service-row__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .service-row__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    flex-shrink: 0;
+  }
+
+  .service-row__duration {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    min-width: 60px;
+    text-align: right;
+  }
+
+  .service-row__price {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    color: var(--color-accent);
+    min-width: 70px;
+    text-align: right;
+  }
+
+  .service-row__btn {
+    font-size: var(--text-xs);
+    padding: 0.4rem 1rem;
+  }
+
+  .services-policy {
+    background: var(--color-accent-light);
+    border-radius: var(--radius-md);
+    padding: var(--sp-4) var(--sp-5);
+  }
+
+  .services-policy h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    margin-bottom: var(--sp-2);
+  }
+
+  .services-policy p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-body);
+  }
+
+  .services-policy a {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  @media (max-width: 900px) {
+    .services-layout {
+      grid-template-columns: 1fr;
+    }
+    .services-sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-2);
+      padding: var(--sp-3) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .services-sidebar ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--sp-1);
+    }
+    .services-sidebar__link {
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .service-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .service-row__meta {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

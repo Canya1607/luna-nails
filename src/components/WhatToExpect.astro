@@ -1,0 +1,130 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Book Online',
+    description: 'Choose your service, preferred artist, and a time that suits you. Instant confirmation — no account required.',
+  },
+  {
+    number: '02',
+    title: 'Arrive &amp; Relax',
+    description: 'Walk into our calm, clean studio. Help yourself to a drink and settle in. We\'ll take it from here.',
+  },
+  {
+    number: '03',
+    title: 'Choose Your Style',
+    description: 'Browse our lookbook or describe your vision. Our artists will guide you to the perfect design.',
+  },
+  {
+    number: '04',
+    title: 'Walk Out Confident',
+    description: 'Leave with a freshly finished set and aftercare tips to keep your nails looking flawless for weeks.',
+  },
+];
+---
+
+<section class="section section--white what-to-expect">
+  <div class="container">
+    <header class="section-header section-header--center" data-reveal>
+      <span class="section-label">First Visit?</span>
+      <h2 class="section-title">What to Expect</h2>
+      <p class="section-subtitle">
+        We want your visit to feel effortless, from first click to final coat.
+      </p>
+    </header>
+
+    <div class="steps-grid">
+      {steps.map((step, i) => (
+        <div class="step" data-reveal data-delay={String(i + 1)}>
+          <span class="step__number" aria-hidden="true">{step.number}</span>
+          <h3 class="step__title" set:html={step.title} />
+          <p class="step__desc">{step.description}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="what-to-expect__cta" data-reveal>
+      <a href="/faq" class="btn-text">Have more questions? Read our FAQ →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-6);
+    margin-bottom: var(--sp-8);
+    position: relative;
+  }
+
+  /* Connecting line between steps */
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 1.25rem;
+    left: calc(var(--sp-6) + 1.25rem);
+    right: calc(var(--sp-6) + 1.25rem);
+    height: 1px;
+    background: var(--color-border);
+    z-index: 0;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step__number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-full);
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--color-accent);
+    background: var(--color-surface);
+    flex-shrink: 0;
+  }
+
+  .step__title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    line-height: var(--leading-tight);
+  }
+
+  .step__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-body);
+  }
+
+  .what-to-expect__cta {
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .steps-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--sp-5);
+    }
+
+    .steps-grid::before {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

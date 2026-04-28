@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import TrustBar from '../components/TrustBar.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import GalleryPreview from '../components/GalleryPreview.astro';
+import AboutStrip from '../components/AboutStrip.astro';
+import Testimonials from '../components/Testimonials.astro';
+import TeamSection from '../components/TeamSection.astro';
+import WhatToExpect from '../components/WhatToExpect.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import SocialFeed from '../components/SocialFeed.astro';
+
+const homeFaqs = [
+  {
+    id: 'faq-booking',
+    question: 'Do I need to book in advance?',
+    answer: 'Walk-ins are welcome when we have availability, but we recommend booking online to secure your preferred time and technician — especially for nail art or extensions.',
+  },
+  {
+    id: 'faq-gel-longevity',
+    question: 'How long do gel nails last?',
+    answer: 'Gel nails typically last 2–3 weeks without chipping. We recommend coming in for an infill or removal within 3 weeks to keep your nails healthy.',
+  },
+  {
+    id: 'faq-products',
+    question: 'What products do you use?',
+    answer: 'We use professional-grade, vegan-friendly products from leading brands. All our gels are long-lasting, odour-free, and gentle on natural nails.',
+  },
+  {
+    id: 'faq-cancellation',
+    question: 'What is your cancellation policy?',
+    answer: 'We kindly ask for 24 hours\' notice for cancellations or rescheduling. Late cancellations or no-shows may incur a small charge to cover our artists\' time.',
+  },
+  {
+    id: 'faq-hygiene',
+    question: 'How do you maintain hygiene standards?',
+    answer: 'We use hospital-grade sterilisation for all metal tools and single-use items wherever possible. Our studio is cleaned between every client.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NailSalon',
+  name: 'Luna Nails',
+  url: 'https://lunanails.com.br',
+  telephone: '+5583981234567',
+  email: 'luna.nails@outlook.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'R. Prof. Francisco Ferreira, 141',
+    addressLocality: 'Pedra Lavrada',
+    addressRegion: 'PB',
+    postalCode: '58180-000',
+    addressCountry: 'BR',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: -6.757,
+    longitude: -36.469,
+  },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '09:00', closes: '19:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday'], opens: '10:00', closes: '17:00' },
+  ],
+  priceRange: 'R$R$',
+  image: 'https://lunanails.com.br/og-default.jpg',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    reviewCount: '127',
+  },
+};
+---
+
+<BaseLayout
+  title="Luna Nails · Luxury Nail Salon em Pedra Lavrada"
+  description="Luna Nails — o espaço de beleza premium de Pedra Lavrada. Manicures em gel, nail art, extensões e pedicures. Agende online em segundos. Centro, PB."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <Header currentPage="/" lightHero={true} />
+  <main id="main-content">
+    <Hero />
+    <TrustBar />
+    <ServicesGrid />
+    <GalleryPreview />
+    <AboutStrip />
+    <Testimonials />
+    <TeamSection />
+    <WhatToExpect />
+
+    <section class="section section--light faq-home">
+      <div class="container faq-home__inner">
+        <header class="section-header" data-reveal>
+          <span class="section-label">FAQ</span>
+          <h2 class="section-title">Common Questions</h2>
+        </header>
+        <div data-reveal data-delay="1">
+          <FAQAccordion faqs={homeFaqs} showCta={true} />
+        </div>
+      </div>
+    </section>
+
+    <SocialFeed />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .faq-home__inner {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+</style>

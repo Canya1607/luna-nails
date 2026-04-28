@@ -1,0 +1,410 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+import art1 from '../assets/images/art1.webp';
+import art2 from '../assets/images/art2.jpg';
+import art3 from '../assets/images/art3.webp';
+import art4 from '../assets/images/art4.avif';
+
+const allPhotos = [
+  { src: art1, alt: 'Purple glitter ombre nail art with 3D butterfly', category: 'nail-art', tag: 'Nail Art' },
+  { src: art2, alt: 'Minimalist white swirl French tip on almond nails', category: 'minimalist', tag: 'Minimalist' },
+  { src: art3, alt: 'Champagne gold metallic stiletto nails with silver chrome', category: 'nail-art', tag: 'Nail Art' },
+  { src: art4, alt: 'Luxury nail art design', category: 'gel', tag: 'Gel Nails' },
+  { src: art1, alt: 'Purple glitter ombre gel nails', category: 'gel', tag: 'Gel Nails' },
+  { src: art2, alt: 'French tip minimalist nails', category: 'minimalist', tag: 'Minimalist' },
+  { src: art3, alt: 'Gold metallic nail art', category: 'nail-art', tag: 'Nail Art' },
+  { src: art4, alt: 'Bridal nail set', category: 'bridal', tag: 'Bridal' },
+];
+
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'nail-art', label: 'Nail Art' },
+  { id: 'gel', label: 'Gel Nails' },
+  { id: 'minimalist', label: 'Minimalist' },
+  { id: 'bridal', label: 'Bridal' },
+];
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Browse our nail art portfolio — gel nails, nail art, minimalist designs, bridal sets and more. Luna Nails, Pedra Lavrada - PB."
+>
+  <Header currentPage="/gallery" />
+  <main id="main-content">
+    <div class="page-hero">
+      <div class="container">
+        <p class="page-hero__label">Portfolio</p>
+        <h1 class="page-hero__title">Our Work</h1>
+        <p class="page-hero__description">
+          Browse our collection of nail art, gel sets, bridal looks, and everyday elegance.
+        </p>
+      </div>
+    </div>
+
+    <section class="section section--light gallery-page">
+      <div class="container">
+        <!-- Filter tabs -->
+        <div class="gallery-filters" role="group" aria-label="Filter by style">
+          {filters.map((f) => (
+            <button
+              class={`filter-btn ${f.id === 'all' ? 'is-active' : ''}`}
+              data-filter={f.id}
+              type="button"
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
+        <!-- Gallery grid -->
+        <div class="gallery-full-grid" id="gallery-grid">
+          {allPhotos.map((photo, i) => (
+            <figure
+              class="gallery-full-item"
+              data-category={photo.category}
+              data-src-full={photo.alt}
+              tabindex="0"
+              role="button"
+              aria-label={`View: ${photo.alt}`}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                class="gallery-full-item__img"
+                widths={[400, 700, 900]}
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                quality={85}
+                loading={i < 4 ? 'eager' : 'lazy'}
+              />
+              <figcaption class="gallery-full-item__tag">{photo.tag}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div class="gallery-book-cta" data-reveal>
+          <p>Love what you see? Let's create your perfect set.</p>
+          <a href="/booking" class="btn btn-primary">Book an Appointment</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Image viewer" hidden>
+      <button class="lightbox__close" aria-label="Close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <button class="lightbox__prev" aria-label="Previous image">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="lightbox__img-wrap">
+        <img class="lightbox__img" src="" alt="" loading="lazy" />
+      </div>
+      <button class="lightbox__next" aria-label="Next image">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+      <div class="lightbox__footer">
+        <span class="lightbox__caption"></span>
+        <a href="/booking" class="btn btn-primary lightbox__book">Book This Look</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-6);
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1.25rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast),
+      border-color var(--duration-fast),
+      color var(--duration-fast);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .filter-btn.is-active {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+  }
+
+  .gallery-full-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-10);
+  }
+
+  .gallery-full-item {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: opacity var(--duration-base);
+  }
+
+  .gallery-full-item[data-hidden] {
+    display: none;
+  }
+
+  .gallery-full-item__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .gallery-full-item:hover .gallery-full-item__img,
+  .gallery-full-item:focus .gallery-full-item__img {
+    transform: scale(1.05);
+  }
+
+  .gallery-full-item__tag {
+    position: absolute;
+    bottom: var(--sp-2);
+    left: var(--sp-2);
+    background: rgba(250, 247, 244, 0.92);
+    color: var(--color-text-primary);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity var(--duration-base), transform var(--duration-base);
+  }
+
+  .gallery-full-item:hover .gallery-full-item__tag,
+  .gallery-full-item:focus .gallery-full-item__tag {
+    opacity: 1;
+    transform: none;
+  }
+
+  .gallery-book-cta {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-4);
+  }
+
+  .gallery-book-cta p {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 10, 5, 0.95);
+    z-index: var(--z-lightbox);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .lightbox[hidden] { display: none; }
+
+  .lightbox__close {
+    position: absolute;
+    top: var(--sp-4);
+    right: var(--sp-4);
+    color: rgba(255,255,255,0.8);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    transition: color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .lightbox__close:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .lightbox__prev,
+  .lightbox__next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.7);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    transition: color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .lightbox__prev { left: var(--sp-4); }
+  .lightbox__next { right: var(--sp-4); }
+
+  .lightbox__prev:hover,
+  .lightbox__next:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .lightbox__img-wrap {
+    max-width: min(90vw, 800px);
+    max-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox__img {
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+  }
+
+  .lightbox__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .lightbox__caption {
+    color: rgba(255,255,255,0.6);
+    font-size: var(--text-sm);
+    font-style: italic;
+  }
+
+  .lightbox__book {
+    font-size: var(--text-xs);
+    padding: 0.5rem 1.25rem;
+  }
+
+  @media (max-width: 900px) {
+    .gallery-full-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    .gallery-full-grid { grid-template-columns: repeat(2, 1fr); }
+    .lightbox__prev, .lightbox__next { display: none; }
+  }
+</style>
+
+<script>
+  // Filter
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const galleryItems = document.querySelectorAll<HTMLElement>('.gallery-full-item');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      galleryItems.forEach((item) => {
+        if (filter === 'all' || item.dataset.category === filter) {
+          item.removeAttribute('data-hidden');
+        } else {
+          item.setAttribute('data-hidden', '');
+        }
+      });
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox') as HTMLElement;
+  const lightboxImg = lightbox?.querySelector<HTMLImageElement>('.lightbox__img');
+  const lightboxCaption = lightbox?.querySelector<HTMLElement>('.lightbox__caption');
+  const closeBtn = lightbox?.querySelector<HTMLButtonElement>('.lightbox__close');
+  const prevBtn = lightbox?.querySelector<HTMLButtonElement>('.lightbox__prev');
+  const nextBtn = lightbox?.querySelector<HTMLButtonElement>('.lightbox__next');
+
+  let currentIndex = 0;
+
+  function getVisibleItems(): HTMLElement[] {
+    return Array.from(galleryItems).filter((el) => !el.hasAttribute('data-hidden'));
+  }
+
+  function showItem(index: number) {
+    const visible = getVisibleItems();
+    if (!visible.length || !lightboxImg) return;
+    currentIndex = (index + visible.length) % visible.length;
+    const item = visible[currentIndex];
+    const img = item.querySelector('img');
+    if (img) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+    }
+    if (lightboxCaption) lightboxCaption.textContent = item.querySelector('figcaption')?.textContent ?? '';
+  }
+
+  function openLightbox(index: number) {
+    if (!lightbox) return;
+    lightbox.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+    showItem(index);
+    closeBtn?.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  }
+
+  galleryItems.forEach((item, idx) => {
+    item.addEventListener('click', () => openLightbox(idx));
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(idx);
+      }
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  prevBtn?.addEventListener('click', () => showItem(currentIndex - 1));
+  nextBtn?.addEventListener('click', () => showItem(currentIndex + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (lightbox?.hasAttribute('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showItem(currentIndex - 1);
+    if (e.key === 'ArrowRight') showItem(currentIndex + 1);
+  });
+
+  // Close on backdrop click
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+</script>

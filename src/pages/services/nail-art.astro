@@ -1,0 +1,392 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import { Image } from 'astro:assets';
+import art1 from '../../assets/images/art1.webp';
+import art3 from '../../assets/images/art3.webp';
+import art4 from '../../assets/images/art4.avif';
+
+const extensions = [
+  {
+    name: 'Acrylic Extensions',
+    desc: 'Full set of acrylic extensions sculpted to your preferred length and shape. Durable and long-lasting — the classic choice for length and structure.',
+    duration: '90 min',
+    price: 'R$ 150',
+  },
+  {
+    name: 'Gel Extensions',
+    desc: 'A softer, more flexible alternative to acrylics. Builder gel creates a natural look with excellent durability. Easier to remove without damage.',
+    duration: '90 min',
+    price: 'R$ 170',
+  },
+  {
+    name: 'Infill — Acrylic',
+    desc: 'Maintenance appointment to fill the natural growth gap on your existing acrylic set. Recommended every 2–3 weeks.',
+    duration: '60 min',
+    price: 'R$ 90',
+  },
+  {
+    name: 'Nail Repair',
+    desc: 'Repair for a broken, lifted, or damaged nail. We match your existing set seamlessly.',
+    duration: '30 min',
+    price: 'R$ 35',
+  },
+];
+
+const addons = [
+  { name: 'Nail Art (per nail)', price: 'R$ 8–R$ 25' },
+  { name: 'Chrome / Mirror Powder', price: 'R$ 20' },
+  { name: 'Paraffin Wax Treatment', price: 'R$ 30' },
+  { name: 'Cuticle Oil Treatment', price: 'R$ 15' },
+];
+
+const faqs = [
+  {
+    q: 'How long do acrylic extensions last before an infill?',
+    a: 'We recommend infills every 2–3 weeks as natural nails grow. Leaving it longer causes a visible gap and can lead to lifting, which may weaken your natural nail.',
+  },
+  {
+    q: 'What nail shapes can I choose from?',
+    a: 'We offer square, squoval, round, oval, almond, coffin/ballerina, and stiletto. Our artists will advise on which shapes work best for your natural nail bed and desired length.',
+  },
+  {
+    q: 'Can I get nail art on extensions?',
+    a: 'Absolutely — extensions are a great canvas for nail art. During your booking, let us know you\'d like art added so we can schedule the right amount of time.',
+  },
+  {
+    q: 'How do I remove extensions safely?',
+    a: 'Please come in for a professional removal. DIY removal — especially peeling or forcing off — can cause significant damage to the natural nail plate. Professional removal typically takes 30–45 minutes.',
+  },
+  {
+    q: 'What\'s the difference between a chrome and a regular glitter nail?',
+    a: 'Chrome powder (mirror powder) creates a smooth, reflective metallic finish buffed directly onto the gel. Glitter is chunky particles mixed into or applied over gel. Chrome looks more editorial and high-end; glitter is more sparkly and fun.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Nail Extensions & Nail Art — Luna Nails Pedra Lavrada',
+  description: 'Acrylic and gel nail extensions, nail art, chrome powder, and add-ons at Luna Nails, Pedra Lavrada - PB, 58180-000.',
+  provider: {
+    '@type': 'NailSalon',
+    name: 'Luna Nails',
+    address: { '@type': 'PostalAddress', streetAddress: 'R. Prof. Francisco Ferreira, 141', addressLocality: 'Pedra Lavrada', addressRegion: 'PB', postalCode: '58180-000', addressCountry: 'BR' },
+  },
+  areaServed: 'Pedra Lavrada',
+};
+---
+
+<BaseLayout
+  title="Extensões & Nail Art | Luna Nails Pedra Lavrada"
+  description="Extensões em acrílico a partir de R$ 150, extensões em gel R$ 170, e nail art exclusivo em Pedra Lavrada - PB. Luna Nails — onde precisão encontra arte."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+
+  <Header currentPage="/services" />
+  <main id="main-content">
+    <div class="page-hero">
+      <div class="container">
+        <p class="page-hero__label">Services</p>
+        <h1 class="page-hero__title">Extensions &amp; Nail Art</h1>
+        <p class="page-hero__description">
+          Length, drama, and artistry — take your nails to the next level.
+        </p>
+      </div>
+    </div>
+
+    <!-- Gallery preview -->
+    <section class="section section--white nail-art-gallery" data-reveal>
+      <div class="container">
+        <div class="nail-art-photos">
+          <figure class="nail-art-photo nail-art-photo--tall">
+            <Image src={art1} alt="Purple glitter ombre gel extensions with 3D butterfly detail" class="nail-art-photo__img" widths={[400, 700]} sizes="(max-width: 768px) 50vw, 33vw" quality={85} loading="eager" />
+          </figure>
+          <figure class="nail-art-photo">
+            <Image src={art3} alt="Champagne gold metallic stiletto extensions with chrome finish" class="nail-art-photo__img" widths={[400, 700]} sizes="(max-width: 768px) 50vw, 33vw" quality={85} loading="eager" />
+          </figure>
+          <figure class="nail-art-photo">
+            <Image src={art4} alt="Luxury editorial nail art design with intricate details" class="nail-art-photo__img" widths={[400, 700]} sizes="(max-width: 768px) 50vw, 33vw" quality={85} loading="lazy" />
+          </figure>
+        </div>
+        <p class="nail-art-gallery__cta">
+          <a href="/gallery" class="btn-text">See full gallery →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Extensions -->
+    <section class="section section--light">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <span class="section-label">Enhancements</span>
+          <h2 class="section-title">Extensions & Maintenance</h2>
+        </header>
+        <div class="service-detail-grid" data-reveal>
+          {extensions.map((svc, i) => (
+            <article class="service-detail-card" data-delay={String(i + 1)}>
+              <div class="service-detail-card__head">
+                <h3 class="service-detail-card__name">{svc.name}</h3>
+                <span class="service-detail-card__price">{svc.price}</span>
+              </div>
+              <p class="service-detail-card__desc">{svc.desc}</p>
+              <span class="service-detail-card__duration">{svc.duration}</span>
+              <a href="/booking" class="btn btn-primary service-detail-card__cta">Book Now</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Add-ons -->
+    <section class="section section--tinted" data-reveal>
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">Finishing Touches</span>
+          <h2 class="section-title">Add-ons</h2>
+        </header>
+        <div class="addon-grid">
+          {addons.map((addon) => (
+            <div class="addon-card">
+              <span class="addon-card__name">{addon.name}</span>
+              <span class="addon-card__price">{addon.price}</span>
+            </div>
+          ))}
+        </div>
+        <p class="addon-note">Add-ons are available with any service booking. Just mention at the time of booking or on arrival.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--white" data-reveal>
+      <div class="container service-faq-wrap">
+        <header class="section-header">
+          <span class="section-label">Questions</span>
+          <h2 class="section-title">Extension & Art FAQs</h2>
+        </header>
+        <FAQAccordion faqs={faqs} />
+        <p class="service-faq-more">More questions? <a href="/faq">Visit our full FAQ →</a></p>
+      </div>
+    </section>
+
+    <section class="section section--light service-nav-cta" data-reveal>
+      <div class="container">
+        <div class="service-nav-grid">
+          <a href="/services/gel-nails" class="service-nav-card">
+            <span class="service-nav-card__label">Related</span>
+            <span class="service-nav-card__title">Gel Nails Guide →</span>
+          </a>
+          <a href="/services" class="service-nav-card service-nav-card--secondary">
+            <span class="service-nav-card__label">All Services</span>
+            <span class="service-nav-card__title">View Full Menu</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .nail-art-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 320px;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-4);
+  }
+
+  .nail-art-photo {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .nail-art-photo--tall {
+    grid-row: span 1;
+  }
+
+  .nail-art-photo__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .nail-art-photo:hover .nail-art-photo__img {
+    transform: scale(1.04);
+  }
+
+  .nail-art-gallery__cta {
+    text-align: right;
+  }
+
+  .service-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-5);
+  }
+
+  .service-detail-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    transition: box-shadow var(--duration-base);
+  }
+
+  .service-detail-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .service-detail-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-3);
+  }
+
+  .service-detail-card__name {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+  }
+
+  .service-detail-card__price {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--color-accent);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .service-detail-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-body);
+    flex: 1;
+  }
+
+  .service-detail-card__duration {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .service-detail-card__cta {
+    align-self: flex-start;
+    font-size: var(--text-sm);
+  }
+
+  .addon-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-4);
+  }
+
+  .addon-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .addon-card__name {
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .addon-card__price {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .addon-note {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .service-faq-wrap {
+    max-width: 760px;
+  }
+
+  .service-faq-wrap .section-header {
+    margin-bottom: var(--sp-6);
+  }
+
+  .service-faq-more {
+    margin-top: var(--sp-5);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .service-faq-more a {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .service-nav-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-4);
+    max-width: 600px;
+  }
+
+  .service-nav-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding: var(--sp-4);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .service-nav-card:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent-light);
+  }
+
+  .service-nav-card--secondary { border-style: dashed; }
+
+  .service-nav-card__label {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .service-nav-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--color-text-primary);
+  }
+
+  @media (max-width: 900px) {
+    .nail-art-photos { grid-template-columns: repeat(2, 1fr); grid-template-rows: 240px; }
+    .nail-art-photos figure:last-child { display: none; }
+    .service-detail-grid { grid-template-columns: 1fr; }
+    .addon-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .nail-art-photos { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .nail-art-photos figure:last-child { display: block; }
+    .nail-art-photo { aspect-ratio: 4/3; }
+    .nail-art-photo__img { height: 100%; }
+    .service-nav-grid { grid-template-columns: 1fr; max-width: 100%; }
+  }
+</style>
