@@ -3,3 +3,5 @@ dist/
 .env
 .env.local
 .DS_Store
+assets/prompt.txt
+index.old.html
